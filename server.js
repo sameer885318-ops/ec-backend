@@ -13,29 +13,31 @@ dotenv.config();
 
 const app = express();
 
-// Allowed frontend origins
+// Allowed frontend domains
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://ec-imi1.vercel.app",
   "https://ec-seven-zeta.vercel.app",
   process.env.FRONTEND_URL
 ].filter(Boolean);
 
 // CORS configuration
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
 
-      console.log("Blocked CORS Origin:", origin);
-      return callback(new Error("CORS: Origin not allowed"));
-    },
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true
-  })
-);
+    console.log("Blocked CORS Origin:", origin);
+    return callback(new Error("CORS: Origin not allowed"));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 // Middleware
 app.use(express.json({ limit: "10mb" }));
@@ -73,7 +75,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Render PORT
 const PORT = process.env.PORT || 3000;
 
 // Start server
