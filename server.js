@@ -22,6 +22,7 @@ const allowedOrigins = [
   "https://ec-sam-1529.vercel.app",
   "https://ec-imi1.vercel.app",
   "https://ec-seven-zeta.vercel.app",
+  "https://ec-lpvg-e3v120sa2-sam-1529.vercel.app",
   process.env.FRONTEND_URL
 ].filter(Boolean);
 
@@ -53,7 +54,6 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
 
 // ===============================
 // MIDDLEWARE
@@ -112,7 +112,7 @@ app.use((err, req, res, next) => {
 // SERVER CONFIGURATION
 // ===============================
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
 // ===============================
 // START SERVER
@@ -123,17 +123,11 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, "0.0.0.0", () => {
-      console.log(
-        `Server running on port ${PORT}`
-      );
+      console.log(`Server running on port ${PORT}`);
     });
 
   } catch (error) {
-    console.error(
-      "Server startup failed:",
-      error.message
-    );
-
+    console.error("Server startup failed:", error.message);
     process.exit(1);
   }
 };
